@@ -29,6 +29,23 @@ jobs:
           name: tetris-web-app
           path: dist
 
+      # Optional: publish the coverage percentage as JSON next to the app,
+      # so shields.io can render a coverage badge for the README.
+      - name: Download coverage report
+        uses: actions/download-artifact@v4
+        with:
+          name: coverage-ubuntu-latest
+          path: coverage
+
+      - name: Create coverage badge data
+        run: |
+          jq '{schemaVersion: 1, label: "coverage",
+               message: "\(.total.lines.pct)%",
+               color: (if .total.lines.pct >= 90 then "brightgreen"
+                       elif .total.lines.pct >= 75 then "yellow" else "red" end)}' \
+            coverage/coverage-summary.json > dist/coverage-badge.json
+          cat dist/coverage-badge.json
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
