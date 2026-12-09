@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en",
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/test-results/**"
+  ],
+  "words": [
+    "cicd",
+    "codeowners",
+    "dependabot",
+    "jsdom",
+    "Tetris",
+    "USTP",
+    "vite",
+    "vitest",
+    "vscode"
+  ]
+}
