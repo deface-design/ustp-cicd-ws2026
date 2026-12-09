@@ -5,7 +5,12 @@ on:
     branches: [main]
   push:
     branches: [main]
-  workflow_call: # lets other workflows (publish.yml) reuse this build
+  workflow_call: # lets other workflows (publish.yml, release.yml) reuse this build
+    inputs:
+      ref:
+        description: Branch, tag or SHA to build (empty = the triggering ref)
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -29,6 +34,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }} # empty for push/PR runs -> default behaviour
 
       - name: Set up Node.js
         uses: actions/setup-node@v5

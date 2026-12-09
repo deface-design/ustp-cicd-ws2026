@@ -1,7 +1,18 @@
 name: Publish
 
 on:
-  workflow_dispatch: # manual trigger: Actions → Publish → Run workflow
+  # Manual trigger: Actions → Publish → Run workflow (choose which branch to deploy).
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to build and deploy
+        type: string
+        default: agent/daily
+  # Automatic daily deploy: runs after the Daily Tetris Agent has finished
+  # (its pushes use GITHUB_TOKEN, which would not trigger workflows directly).
+  workflow_run:
+    workflows: ["Daily Tetris Agent"]
+    types: [completed]
 
 # Only one deployment at a time; don't cancel a deployment that is already running.
 concurrency:
@@ -11,7 +22,11 @@ concurrency:
 jobs:
   # 1) Reuse the existing build workflow instead of duplicating the build steps.
   build:
+    # Manual runs always; after the agent only if its run succeeded.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     uses: ./.github/workflows/build.yml
+    with:
+      ref: ${{ inputs.ref || 'agent/daily' }}
     permissions:
       contents: read
       pull-requests: write # build.yml asks for this (coverage PR comment)
