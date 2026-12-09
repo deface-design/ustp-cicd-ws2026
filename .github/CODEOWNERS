@@ -1,0 +1,5 @@
+# Code owners: GitHub automatically requests a review from these users
+# when a pull request changes matching files.
+
+# Every change to a GitHub Actions workflow tags the repo owner.
+/.github/workflows/ @deface-design
