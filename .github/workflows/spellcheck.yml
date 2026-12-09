@@ -1,0 +1,30 @@
+name: Spellcheck
+
+on:
+  # No "paths" filter on purpose: runs on every pull request,
+  # even if no markdown file was changed.
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  spellcheck:
+    name: spellcheck
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Spellcheck markdown files
+        uses: streetsidesoftware/cspell-action@v8
+        with:
+          files: '**/*.md'
+          # Check ALL markdown files, not just the ones changed in the PR.
+          incremental_files_only: false
+          # Technical terms to ignore (e.g. "vscode") are listed in cspell.json.
+          config: cspell.json
+          # Spelling mistakes fail the job.
+          strict: true

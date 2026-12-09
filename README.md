@@ -5,7 +5,7 @@
 [![Release](https://github.com/deface-design/ustp-cicd-ws2026/actions/workflows/release.yml/badge.svg)](https://github.com/deface-design/ustp-cicd-ws2026/actions/workflows/release.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdeface-design.github.io%2Fustp-cicd-ws2026%2Fcoverage-badge.json)](https://github.com/deface-design/ustp-cicd-ws2026/actions/workflows/publish.yml)
 
-A browser-playable Tetris game ("Vector Blocks") built with TypeScript and Vite, used to practise CI/CD with GitHub Actions in the USTP course (WS 2026).
+A browser-playable Tetris game ("Vector Blocks") built with TypeScript and Vite, used to practice CI/CD with GitHub Actions in the USTP course (WS 2026).
 
 **▶ Play it on GitHub Pages: <https://deface-design.github.io/ustp-cicd-ws2026/>**
 
