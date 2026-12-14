@@ -11,6 +11,12 @@ permissions:
   contents: read
   pull-requests: read
 
+# Let the agent reach the npm registry so `npm install` / build / tests work.
+network:
+  allowed:
+    - defaults
+    - node
+
 # Always continue from the shared branch, so every day builds on the previous day's work.
 checkout:
   ref: agent/daily
