@@ -2,7 +2,9 @@
 name: Daily Tetris Agent
 description: Improves the Tetris game a little every day on the shared agent/daily branch
 on:
-  schedule: daily
+  # Every 12 hours: 05:21 and 17:21 Vienna time (cron is in UTC = Vienna minus 1 h in winter).
+  schedule:
+    - cron: "21 4,16 * * *"
   workflow_dispatch: # start a run manually: Actions → Daily Tetris Agent → Run workflow
 
 engine: copilot
