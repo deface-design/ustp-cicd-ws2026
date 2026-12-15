@@ -31,7 +31,7 @@ feels like Tetris anymore, but is still playable and still fun.
 3. **Quick time events:** random prompts ("PRESS Q!", "MASH SPACE!", "HOLD DOWN 2s!")
    with a timer bar; success gives a big bonus, failure adds a garbage row or speeds up the game.
 4. **Chaos events:** the board rotates, gravity flips, colors invert, pieces grow or shrink,
-   a fake "system error" pop-up that is actually a mini-game.
+   a fake "system error" pop-up that is actually a mini-game. A captcha like overlay appears, which has to be solved.
 5. **The spiral:** the whole UI gets increasingly unhinged with each level: glitch effects,
    a narrator that comments on your play, the game starting to argue with the player,
    weird new piece shapes, rules that change every level.
@@ -43,7 +43,7 @@ feels like Tetris anymore, but is still playable and still fun.
 
 ## In progress
 
-- Combo system: track and display consecutive line clears, with a big overlay and combo meter. (Started 2026-12-16)
+- Combo system: track and display consecutive line clears, with a big overlay and combo meter. It should show up after every clear and shrink in size as time goes on and later on dissapear. If the combo gets continued the text reappears or grows in size and the combo goes on. The higher the combo the bigger the text and text shake, and its color changes, as an example from yellow to red and so on. (Started 2026-12-16)
 
 ## Log
 
