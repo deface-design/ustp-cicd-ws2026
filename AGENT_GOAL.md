@@ -43,7 +43,10 @@ feels like Tetris anymore, but is still playable and still fun.
 
 ## In progress
 
+- Combo system: track and display consecutive line clears, with a big overlay and combo meter. (Started 2026-12-16)
+
 ## Log
 
 <!-- The agent adds one line per run: YYYY-MM-DD – what changed -->
+2026-12-16 – Combos are here! Clear lines in a row to build up a combo. A big "COMBO xN!" overlay and a combo meter show your streak.
 2026-12-15 – Blocks now have a much stronger 3D look: bevel, highlight, and shadow make them pop.

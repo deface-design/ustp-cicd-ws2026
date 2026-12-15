@@ -53,6 +53,9 @@ let score = 0;
 let lines = 0;
 let level = 1;
 let best = readBest();
+let combo = 0;
+let maxCombo = 0;
+let comboTimer = 0;
 let paused = false;
 let gameOver = false;
 let lastDrop = 0;
@@ -121,9 +124,16 @@ function hardDrop(): void {
   lockPiece();
 }
 
+import { nextCombo } from './game';
+
 function lockPiece(): void {
   const result = clearLines(mergePiece(board, active));
   board = result.board;
+  combo = nextCombo(combo, result.cleared);
+  if (combo > maxCombo) maxCombo = combo;
+  if (combo > 1 && result.cleared > 0) {
+    comboTimer = 60; // show combo overlay for 60 frames (~1s)
+  }
   if (result.cleared > 0) {
     score += lineClearScore(result.cleared, level);
     lines += result.cleared;
@@ -150,11 +160,17 @@ function readBest(): number {
   }
 }
 
+const comboElement = document.getElementById('combo-indicator');
+
 function updateStats(): void {
   scoreElement.textContent = String(score).padStart(6, '0');
   bestElement.textContent = String(best).padStart(6, '0');
   levelElement.textContent = String(level).padStart(2, '0');
   linesElement.textContent = String(lines).padStart(2, '0');
+  if (comboElement) {
+    comboElement.textContent = combo > 1 ? `COMBO x${combo}` : '';
+    comboElement.className = combo > 1 ? 'combo-active' : '';
+  }
 }
 
 function showOverlay(kicker: string, title: string, copy: string, buttonText: string, action: () => void): void {
@@ -183,6 +199,9 @@ function restart(): void {
   score = 0;
   lines = 0;
   level = 1;
+  combo = 0;
+  maxCombo = 0;
+  comboTimer = 0;
   paused = false;
   gameOver = false;
   active = createPiece(drawFromBag());
@@ -314,7 +333,27 @@ function render(time: number): void {
   drawBoard();
   drawPreview(holdContext, [held], 1);
   drawPreview(nextContext, upcoming.slice(0, 5), 5);
+  // Combo overlay
+  if (comboTimer > 0 && combo > 1) {
+    showComboOverlay(combo);
+    comboTimer--;
+  } else {
+    hideComboOverlay();
+  }
   animationFrame = requestAnimationFrame(render);
+}
+
+function showComboOverlay(count: number) {
+  let overlay = document.getElementById('combo-overlay');
+  if (!overlay) return;
+  overlay.textContent = `COMBO x${count}!`;
+  overlay.className = 'combo-overlay combo-show';
+}
+function hideComboOverlay() {
+  let overlay = document.getElementById('combo-overlay');
+  if (!overlay) return;
+  overlay.textContent = '';
+  overlay.className = 'combo-overlay';
 }
 
 function handleKey(event: KeyboardEvent): void {
