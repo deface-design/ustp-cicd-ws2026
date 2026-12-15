@@ -43,7 +43,7 @@ feels like Tetris anymore, but is still playable and still fun.
 
 ## In progress
 
-- Combo system: track and display consecutive line clears, with a big overlay and combo meter. It should show up after every clear and shrink in size as time goes on and later on dissapear. If the combo gets continued the text reappears or grows in size and the combo goes on. The higher the combo the bigger the text and text shake, and its color changes, as an example from yellow to red and so on. (Started 2026-12-16)
+- Combo system: track and display consecutive line clears, with a big overlay and combo meter. It should show up after every clear and shrink in size as time goes on and later on disappear. If the combo gets continued the text reappears or grows in size and the combo goes on. The higher the combo the bigger the text and text shake, and its color changes, as an example from yellow to red and so on. (Started 2026-12-16)
 
 ## Log
 
