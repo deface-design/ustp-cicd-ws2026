@@ -5,12 +5,41 @@ This file is the agent's memory between runs, and the place for the human to set
 
 ## Human priorities
 
-<!-- Add notes here to steer the agent, e.g. "Next: make the blocks look 3D" -->
-- Start with something visible.
-- Make it more absurd and spiral down into something weirdly unique and fascinating the longer you go on.
-- Make sure nothing breaks.
+<!-- These override the roadmap in the workflow prompt. -->
+
+### The vision
+
+Turn this calm Tetris into an arcade game that slowly spirals into insanity.
+Day by day it should get louder, faster, stranger and more over the top, until it barely
+feels like Tetris anymore, but is still playable and still fun.
+
+### Rules for every run
+
+- Every change must be **obvious within 5 seconds** of opening the game. No subtle polish:
+  if a player would not notice it, it does not count.
+- One clearly visible feature per run, fully working, with unit tests for new game logic.
+- You may freely change the UI: layout, colors, fonts, panels, overlays, screens.
+- The game must stay playable: the controls keep working and nothing crashes.
+- `npm run build` and `npm test` must pass.
+
+### Escalation path (work roughly in this order, then keep going wilder)
+
+1. **Combos and streaks:** combo counter for consecutive line clears, back-to-back bonus,
+   streak multiplier shown big on screen, with a growing combo meter.
+2. **Juice:** screen shake, flashes, particle explosions on line clears, big popping
+   score numbers, a "COMBO x5!" style announcer text.
+3. **Quick time events:** random prompts ("PRESS Q!", "MASH SPACE!", "HOLD DOWN 2s!")
+   with a timer bar; success gives a big bonus, failure adds a garbage row or speeds up the game.
+4. **Chaos events:** the board rotates, gravity flips, colors invert, pieces grow or shrink,
+   a fake "system error" pop-up that is actually a mini-game.
+5. **The spiral:** the whole UI gets increasingly unhinged with each level: glitch effects,
+   a narrator that comments on your play, the game starting to argue with the player,
+   weird new piece shapes, rules that change every level.
+6. **Beyond:** keep inventing. Be creative and absurd, but keep it a game you can play.
 
 ## Done
+
+- Blocks got a subtle bevel, highlight and shadow (too subtle, see the rules above).
 
 ## In progress
 
