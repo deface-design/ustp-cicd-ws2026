@@ -196,16 +196,53 @@ function restart(): void {
 function paintBlock(ctx: CanvasRenderingContext2D, type: PieceType, x: number, y: number, size: number): void {
   const [light, dark] = COLORS[type];
   const inset = Math.max(1, size * 0.045);
+  // Main block gradient
   const gradient = ctx.createLinearGradient(x, y, x + size, y + size);
   gradient.addColorStop(0, light);
   gradient.addColorStop(1, dark);
   ctx.fillStyle = gradient;
   ctx.fillRect(x + inset, y + inset, size - inset * 2, size - inset * 2);
+
+  // Top/left highlight
+  ctx.save();
+  ctx.globalAlpha = 0.38;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = Math.max(1.2, size * 0.11);
+  ctx.beginPath();
+  ctx.moveTo(x + inset * 1.2, y + size - inset * 1.2);
+  ctx.lineTo(x + inset * 1.2, y + inset * 1.2);
+  ctx.lineTo(x + size - inset * 1.2, y + inset * 1.2);
+  ctx.stroke();
+  ctx.restore();
+
+  // Bottom/right shadow
+  ctx.save();
+  ctx.globalAlpha = 0.22;
+  ctx.strokeStyle = '#000';
+  ctx.lineWidth = Math.max(1.2, size * 0.13);
+  ctx.beginPath();
+  ctx.moveTo(x + size - inset * 1.2, y + inset * 2.2);
+  ctx.lineTo(x + size - inset * 1.2, y + size - inset * 1.2);
+  ctx.lineTo(x + inset * 1.2, y + size - inset * 1.2);
+  ctx.stroke();
+  ctx.restore();
+
+  // Inner bevel
+  ctx.save();
+  ctx.globalAlpha = 0.18;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = Math.max(1, size * 0.07);
+  ctx.strokeRect(x + inset * 2.2, y + inset * 2.2, size - inset * 4.4, size - inset * 4.4);
+  ctx.restore();
+
+  // Existing subtle highlight (top)
   ctx.fillStyle = 'rgba(255,255,255,0.2)';
   ctx.fillRect(x + inset * 2, y + inset * 2, size - inset * 4, Math.max(1, size * 0.08));
+  // Existing subtle shadow (bottom)
   ctx.fillStyle = 'rgba(8,12,22,0.16)';
   ctx.fillRect(x + inset * 2, y + size - inset * 3, size - inset * 4, Math.max(1, size * 0.06));
 }
+
 
 function drawBoard(): void {
   context.clearRect(0, 0, gameCanvas.width, gameCanvas.height);

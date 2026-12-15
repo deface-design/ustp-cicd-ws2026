@@ -17,3 +17,4 @@ This file is the agent's memory between runs, and the place for the human to set
 ## Log
 
 <!-- The agent adds one line per run: YYYY-MM-DD – what changed -->
+2026-12-15 – Blocks now have a much stronger 3D look: bevel, highlight, and shadow make them pop.
