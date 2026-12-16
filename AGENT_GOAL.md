@@ -49,6 +49,7 @@ feels like Tetris anymore, but is still playable and still fun.
 ## Log
 
 <!-- The agent adds one line per run: YYYY-MM-DD – what changed -->
+2026-12-18 – The game now shakes the screen when you clear lines! The more lines or higher your combo, the wilder the shake. Try getting a tetris or a big combo for maximum effect.
 2026-12-17 – Combo overlay now escalates: it grows, shakes, and changes color as your combo increases. It shrinks and fades as the timer runs out, and pops back if you keep the combo going. Much more dramatic!
 2026-12-16 – Combos are here! Clear lines in a row to build up a combo. A big "COMBO xN!" overlay and a combo meter show your streak.
 2026-12-15 – Blocks now have a much stronger 3D look: bevel, highlight, and shadow make them pop.

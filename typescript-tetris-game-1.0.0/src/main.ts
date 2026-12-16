@@ -61,6 +61,10 @@ let gameOver = false;
 let lastDrop = 0;
 let animationFrame = 0;
 
+// Screen shake state
+let shakeFrames = 0;
+let shakeIntensity = 0;
+
 function refillBag(): void {
   bag.push(...shuffledBag());
 }
@@ -144,6 +148,9 @@ function lockPiece(): void {
     score += lineClearScore(result.cleared, level);
     lines += result.cleared;
     level = levelForLines(lines);
+    // Trigger screen shake: more lines = more shake
+    shakeFrames = Math.max(10, result.cleared * 8 + combo * 2);
+    shakeIntensity = Math.min(18, 4 + result.cleared * 3 + combo);
   }
   updateStats();
   spawnNext();
@@ -270,6 +277,17 @@ function paintBlock(ctx: CanvasRenderingContext2D, type: PieceType, x: number, y
 
 
 function drawBoard(): void {
+  // Apply screen shake by translating the context
+  if (shakeFrames > 0) {
+    const angle = Math.random() * Math.PI * 2;
+    const dx = Math.round(Math.cos(angle) * shakeIntensity);
+    const dy = Math.round(Math.sin(angle) * shakeIntensity);
+    context.save();
+    context.translate(dx, dy);
+    shakeFrames--;
+    if (shakeFrames === 0) shakeIntensity = 0;
+  }
+
   context.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
   context.fillStyle = '#0c101a';
   context.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
@@ -299,6 +317,11 @@ function drawBoard(): void {
     active.matrix.forEach((row, y) => row.forEach((value, x) => {
       if (value) paintBlock(context, active.type, (active.x + x) * CELL, (active.y + y) * CELL, CELL);
     }));
+  }
+
+  // Restore context if shaken
+  if (shakeFrames > 0) {
+    context.restore();
   }
 }
 
