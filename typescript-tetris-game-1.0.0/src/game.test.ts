@@ -292,6 +292,17 @@ describe('nextCombo', () => {
     expect(nextCombo(5, 0)).toBe(0);
     expect(nextCombo(1, 0)).toBe(0);
   });
+  it('never skips combo levels', () => {
+    let combo = 0;
+    combo = nextCombo(combo, 1); // 1
+    combo = nextCombo(combo, 2); // 2
+    combo = nextCombo(combo, 3); // 3
+    expect(combo).toBe(3);
+    combo = nextCombo(combo, 0); // reset
+    expect(combo).toBe(0);
+    combo = nextCombo(combo, 1); // 1
+    expect(combo).toBe(1);
+  });
 });
 
 describe('dropInterval', () => {

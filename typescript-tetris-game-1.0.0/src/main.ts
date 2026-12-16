@@ -129,10 +129,16 @@ import { nextCombo } from './game';
 function lockPiece(): void {
   const result = clearLines(mergePiece(board, active));
   board = result.board;
+  const prevCombo = combo;
   combo = nextCombo(combo, result.cleared);
   if (combo > maxCombo) maxCombo = combo;
   if (combo > 1 && result.cleared > 0) {
-    comboTimer = 60; // show combo overlay for 60 frames (~1s)
+    // If continuing combo, overlay grows/shakes more
+    if (combo > prevCombo) {
+      comboTimer = 60;
+    } else {
+      comboTimer = Math.max(comboTimer, 40); // keep visible if already showing
+    }
   }
   if (result.cleared > 0) {
     score += lineClearScore(result.cleared, level);
@@ -347,13 +353,26 @@ function showComboOverlay(count: number) {
   let overlay = document.getElementById('combo-overlay');
   if (!overlay) return;
   overlay.textContent = `COMBO x${count}!`;
-  overlay.className = 'combo-overlay combo-show';
+  // Color and shake escalate with combo count
+  let colorClass = 'combo-yellow';
+  if (count >= 8) colorClass = 'combo-red';
+  else if (count >= 5) colorClass = 'combo-orange';
+  else colorClass = 'combo-yellow';
+  let shakeClass = count >= 5 ? 'combo-shake' : '';
+  let growClass = comboTimer === 60 ? 'combo-grow' : '';
+  overlay.className = `combo-overlay combo-show ${colorClass} ${shakeClass} ${growClass}`;
+  // Shrink/fade as timer runs out
+  const scale = 1 + Math.min(count, 10) * 0.08 * (comboTimer / 60);
+  overlay.style.transform = `scale(${scale})`;
+  overlay.style.opacity = String(0.5 + 0.5 * (comboTimer / 60));
 }
 function hideComboOverlay() {
   let overlay = document.getElementById('combo-overlay');
   if (!overlay) return;
   overlay.textContent = '';
   overlay.className = 'combo-overlay';
+  overlay.style.transform = '';
+  overlay.style.opacity = '';
 }
 
 function handleKey(event: KeyboardEvent): void {

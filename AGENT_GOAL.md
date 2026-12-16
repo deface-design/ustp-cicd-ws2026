@@ -41,12 +41,14 @@ feels like Tetris anymore, but is still playable and still fun.
 
 - Blocks got a subtle bevel, highlight and shadow (too subtle, see the rules above).
 
-## In progress
+## Done
 
-- Combo system: track and display consecutive line clears, with a big overlay and combo meter. It should show up after every clear and shrink in size as time goes on and later on disappear. If the combo gets continued the text reappears or grows in size and the combo goes on. The higher the combo the bigger the text and text shake, and its color changes, as an example from yellow to red and so on. (Started 2026-12-16)
+- Combo system: track and display consecutive line clears, with a big overlay and combo meter. The overlay now grows, shakes, and changes color as your combo increases. It shrinks and fades as the timer runs out, and reappears or grows if you keep the combo going. (Finished 2026-12-17)
+- Blocks got a subtle bevel, highlight and shadow (too subtle, see the rules above).
 
 ## Log
 
 <!-- The agent adds one line per run: YYYY-MM-DD – what changed -->
+2026-12-17 – Combo overlay now escalates: it grows, shakes, and changes color as your combo increases. It shrinks and fades as the timer runs out, and pops back if you keep the combo going. Much more dramatic!
 2026-12-16 – Combos are here! Clear lines in a row to build up a combo. A big "COMBO xN!" overlay and a combo meter show your streak.
 2026-12-15 – Blocks now have a much stronger 3D look: bevel, highlight, and shadow make them pop.

@@ -74,9 +74,42 @@ h1 span { color: #b48aff; }
   text-shadow: 0 4px 32px #b48affcc, 0 0 8px #000;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.18s;
+  transition: opacity 0.18s, transform 0.18s, color 0.18s;
   z-index: 10;
+  will-change: transform, color, opacity;
 }
+.combo-overlay.combo-show {
+  opacity: 1;
+  animation: combo-flash 0.7s;
+}
+@keyframes combo-flash {
+  0% { transform: scale(1.5); opacity: 0.2; }
+  40% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.combo-overlay.combo-grow {
+  animation: combo-grow 0.3s;
+}
+@keyframes combo-grow {
+  0% { transform: scale(1.3) rotate(-2deg); }
+  60% { transform: scale(1.1) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.combo-overlay.combo-shake {
+  animation: combo-shake 0.4s;
+}
+@keyframes combo-shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+.combo-overlay.combo-red { color: #ff3b3b; text-shadow: 0 4px 32px #ff3b3bcc, 0 0 8px #000; }
+.combo-overlay.combo-orange { color: #ffae42; text-shadow: 0 4px 32px #ffae42cc, 0 0 8px #000; }
+.combo-overlay.combo-yellow { color: #ffe066; text-shadow: 0 4px 32px #ffe066cc, 0 0 8px #000; }
+
 .combo-overlay.combo-show {
   opacity: 1;
   animation: combo-flash 0.7s;
