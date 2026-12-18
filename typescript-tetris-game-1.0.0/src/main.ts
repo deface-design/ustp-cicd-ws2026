@@ -130,31 +130,74 @@ function hardDrop(): void {
 
 import { nextCombo } from './game';
 
+// Animation state for line clears
+let clearingLines: number[] = [];
+let clearAnimFrame = 0;
+let clearAnimScore = 0;
+let clearAnimCombo = 0;
+let clearAnimLevel = 0;
+let clearAnimPopups: { y: number, score: number }[] = [];
+
 function lockPiece(): void {
-  const result = clearLines(mergePiece(board, active));
+  const merged = mergePiece(board, active);
+  const result = clearLines(merged);
+  if (result.cleared > 0) {
+    // Start line clear animation
+    clearingLines = [];
+    for (let y = 0; y < ROWS; y++) {
+      if (merged[y].every(cell => cell !== null)) clearingLines.push(y);
+    }
+    clearAnimFrame = 0;
+    clearAnimScore = lineClearScore(result.cleared, level);
+    clearAnimCombo = nextCombo(combo, result.cleared);
+    clearAnimLevel = levelForLines(lines + result.cleared);
+    clearAnimPopups = clearingLines.map(y => ({ y, score: clearAnimScore }));
+    // Don't update board/score/lines yet; wait for animation
+  } else {
+    // No lines cleared, proceed as normal
+    board = result.board;
+    const prevCombo = combo;
+    combo = nextCombo(combo, result.cleared);
+    if (combo > maxCombo) maxCombo = combo;
+    if (combo > 1 && result.cleared > 0) {
+      if (combo > prevCombo) {
+        comboTimer = 60;
+      } else {
+        comboTimer = Math.max(comboTimer, 40);
+      }
+    }
+    updateStats();
+    spawnNext();
+  }
+}
+
+function finishLineClearAnimation() {
+  // Actually clear lines and update stats
+  const merged = mergePiece(board, active);
+  const result = clearLines(merged);
   board = result.board;
+  score += clearAnimScore;
+  lines += result.cleared;
+  level = clearAnimLevel;
   const prevCombo = combo;
-  combo = nextCombo(combo, result.cleared);
+  combo = clearAnimCombo;
   if (combo > maxCombo) maxCombo = combo;
   if (combo > 1 && result.cleared > 0) {
-    // If continuing combo, overlay grows/shakes more
     if (combo > prevCombo) {
       comboTimer = 60;
     } else {
-      comboTimer = Math.max(comboTimer, 40); // keep visible if already showing
+      comboTimer = Math.max(comboTimer, 40);
     }
   }
-  if (result.cleared > 0) {
-    score += lineClearScore(result.cleared, level);
-    lines += result.cleared;
-    level = levelForLines(lines);
-    // Trigger screen shake: more lines = more shake
-    shakeFrames = Math.max(10, result.cleared * 8 + combo * 2);
-    shakeIntensity = Math.min(18, 4 + result.cleared * 3 + combo);
-  }
+  // Trigger screen shake: more lines = more shake
+  shakeFrames = Math.max(10, result.cleared * 8 + combo * 2);
+  shakeIntensity = Math.min(18, 4 + result.cleared * 3 + combo);
   updateStats();
   spawnNext();
+  clearingLines = [];
+  clearAnimPopups = [];
 }
+
 
 function finishGame(): void {
   gameOver = true;
@@ -301,9 +344,34 @@ function drawBoard(): void {
     context.beginPath(); context.moveTo(0, y * CELL + 0.5); context.lineTo(gameCanvas.width, y * CELL + 0.5); context.stroke();
   }
 
-  board.forEach((row, y) => row.forEach((type, x) => { if (type) paintBlock(context, type, x * CELL, y * CELL, CELL); }));
+  // If animating line clear, flash/fade the cleared lines
+  if (clearingLines.length > 0) {
+    board.forEach((row, y) => {
+      row.forEach((type, x) => {
+        if (type) {
+          if (clearingLines.includes(y)) {
+            // Animate: flash then fade
+            let alpha = 1;
+            if (clearAnimFrame < 8) {
+              alpha = 0.5 + 0.5 * Math.sin(clearAnimFrame / 2 * Math.PI);
+            } else {
+              alpha = Math.max(0, 1 - (clearAnimFrame - 8) / 7);
+            }
+            context.save();
+            context.globalAlpha = alpha;
+            paintBlock(context, type, x * CELL, y * CELL, CELL);
+            context.restore();
+          } else {
+            paintBlock(context, type, x * CELL, y * CELL, CELL);
+          }
+        }
+      });
+    });
+  } else {
+    board.forEach((row, y) => row.forEach((type, x) => { if (type) paintBlock(context, type, x * CELL, y * CELL, CELL); }));
+  }
 
-  if (!gameOver) {
+  if (!gameOver && clearingLines.length === 0) {
     let ghostY = active.y;
     while (!collision(active, 0, ghostY - active.y + 1)) ghostY++;
     active.matrix.forEach((row, y) => row.forEach((value, x) => {
@@ -319,11 +387,30 @@ function drawBoard(): void {
     }));
   }
 
+  // Draw floating score popups
+  if (clearAnimPopups.length > 0) {
+    clearAnimPopups.forEach(({ y, score }) => {
+      const progress = clearAnimFrame / 15;
+      const popupY = (y + 0.5) * CELL - progress * 32;
+      context.save();
+      context.globalAlpha = 1 - progress * 0.7;
+      context.font = 'bold 24px var(--mono, monospace)';
+      context.fillStyle = '#ffe066';
+      context.strokeStyle = '#b48aff';
+      context.lineWidth = 2;
+      context.textAlign = 'center';
+      context.strokeText('+' + score, gameCanvas.width / 2, popupY);
+      context.fillText('+' + score, gameCanvas.width / 2, popupY);
+      context.restore();
+    });
+  }
+
   // Restore context if shaken
   if (shakeFrames > 0) {
     context.restore();
   }
 }
+
 
 function drawPreview(ctx: CanvasRenderingContext2D, types: (PieceType | null)[], slots: number): void {
   const width = ctx.canvas.width;
@@ -353,10 +440,19 @@ function drawPreview(ctx: CanvasRenderingContext2D, types: (PieceType | null)[],
 
 function render(time: number): void {
   if (!paused && !gameOver) {
-    const interval = dropInterval(level);
-    if (time - lastDrop >= interval) {
-      if (!move(0, 1)) lockPiece();
-      lastDrop = time;
+    // If animating line clear, run animation instead of normal drop
+    if (clearingLines.length > 0) {
+      clearAnimFrame++;
+      if (clearAnimFrame >= 15) {
+        finishLineClearAnimation();
+        lastDrop = time;
+      }
+    } else {
+      const interval = dropInterval(level);
+      if (time - lastDrop >= interval) {
+        if (!move(0, 1)) lockPiece();
+        lastDrop = time;
+      }
     }
   }
   drawBoard();
@@ -371,6 +467,7 @@ function render(time: number): void {
   }
   animationFrame = requestAnimationFrame(render);
 }
+
 
 function showComboOverlay(count: number) {
   let overlay = document.getElementById('combo-overlay');

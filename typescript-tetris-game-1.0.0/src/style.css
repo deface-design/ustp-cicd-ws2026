@@ -209,6 +209,29 @@ kbd { min-width: 19px; height: 18px; display: inline-grid; place-items: center; 
   .page-footer { gap: 8px; min-height: 55px; }
   .page-footer > span:first-child { display: none; }
 }
+/* Floating score pop-up for line clears */
+.score-popup {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono, monospace);
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffe066;
+  text-shadow: 0 2px 12px #b48aff99, 0 0 2px #000;
+  pointer-events: none;
+  opacity: 1;
+  animation: score-float 0.7s ease-out forwards;
+  z-index: 20;
+}
+@keyframes score-float {
+  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-32px); }
+}
+
+/* Line flash/fade handled in canvas, but you can add more here if needed */
+
 @media (max-width: 370px) {
   .topbar-tag { font-size: 7px; }
   .game-area { grid-template-columns: minmax(0, 1fr) min(60vw, 220px) minmax(0, 1fr); }
