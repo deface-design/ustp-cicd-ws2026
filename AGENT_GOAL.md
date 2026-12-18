@@ -37,6 +37,10 @@ feels like Tetris anymore, but is still playable and still fun.
    weird new piece shapes, rules that change every level.
 6. **Beyond:** keep inventing. Be creative and absurd, but keep it a game you can play.
 
+## TODO
+- Add line clear animations and points pop ups.
+- Game speeds up the longer you go.
+
 ## Done
 
 - Blocks got a subtle bevel, highlight and shadow (too subtle, see the rules above).
