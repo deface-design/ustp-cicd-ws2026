@@ -38,6 +38,7 @@ feels like Tetris anymore, but is still playable and still fun.
 6. **Beyond:** keep inventing. Be creative and absurd, but keep it a game you can play.
 
 ## TODO
+- Fix a bug after the screen shake: The game view after the shake is moved and the screen is cut off.
 - Game speeds up the longer you go.
 
 ## Done
