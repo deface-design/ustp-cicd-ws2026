@@ -2,12 +2,16 @@
 name: Daily Tetris Agent
 description: Improves the Tetris game a little every day on the shared agent/daily branch
 on:
-  # Every 12 hours: 05:21 and 17:21 Vienna time (cron is in UTC = Vienna minus 1 h in winter).
+  # Once a day at 05:21 Vienna time (cron is in UTC = Vienna minus 1 h in winter).
   schedule:
-    - cron: "21 4,16 * * *"
+    - cron: "21 4 * * *"
   workflow_dispatch: # start a run manually: Actions → Daily Tetris Agent → Run workflow
 
 engine: copilot
+
+# Keep each run small: cap the number of agent turns so one run cannot burn
+# through the Copilot Free rate limit.
+max-turns: 60
 
 permissions:
   contents: read
@@ -73,6 +77,16 @@ so the game improves in different ways.
    - A start screen, a high-score table (top 5 in localStorage) and a game-over summary.
    - Good touch controls on mobile.
 4. **Anything else** that makes the game more fun — be creative, but keep it a Tetris game.
+
+## Keep your context small (important)
+
+You run on a small model with a limited context window and a tight rate limit. Every token counts.
+
+- Do **not** read whole files you do not need. Use `grep -n` to find the relevant spot, then view only that range.
+- Run npm quietly and only look at the end of the output:
+  `npm install --silent --no-audit --no-fund`, `npm run build 2>&1 | tail -20`, `npm test 2>&1 | tail -30`.
+- Never print `node_modules`, `dist`, lock files, or long logs.
+- Plan the feature first, then make a few focused edits. Do not explore the whole codebase.
 
 ## Each run
 
