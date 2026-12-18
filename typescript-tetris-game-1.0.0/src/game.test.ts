@@ -3,6 +3,7 @@ import {
   COLUMNS, ROWS, PIECE_TYPES, SHAPES,
   clearLines, collision, createBoard, createPiece, dropDistance, dropInterval,
   levelForLines, lineClearScore, mergePiece, rotate, rotateWithKicks, shuffledBag,
+  nextCombo,
   type Board, type Piece, type PieceType,
 } from './game';
 
@@ -278,6 +279,29 @@ describe('levelForLines', () => {
     expect(levelForLines(9)).toBe(1);
     expect(levelForLines(10)).toBe(2);
     expect(levelForLines(25)).toBe(3);
+  });
+});
+
+describe('nextCombo', () => {
+  it('increments combo on consecutive clears', () => {
+    expect(nextCombo(0, 1)).toBe(1);
+    expect(nextCombo(1, 2)).toBe(2);
+    expect(nextCombo(2, 4)).toBe(3);
+  });
+  it('resets combo to 0 if no lines cleared', () => {
+    expect(nextCombo(5, 0)).toBe(0);
+    expect(nextCombo(1, 0)).toBe(0);
+  });
+  it('never skips combo levels', () => {
+    let combo = 0;
+    combo = nextCombo(combo, 1); // 1
+    combo = nextCombo(combo, 2); // 2
+    combo = nextCombo(combo, 3); // 3
+    expect(combo).toBe(3);
+    combo = nextCombo(combo, 0); // reset
+    expect(combo).toBe(0);
+    combo = nextCombo(combo, 1); // 1
+    expect(combo).toBe(1);
   });
 });
 
