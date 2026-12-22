@@ -39,9 +39,9 @@ feels like Tetris anymore, but is still playable and still fun.
 
 ## TODO
 - Fix a bug after the screen shake: The game view after the shake is moved and the screen is cut off.
-- Game speeds up the longer you go.
 
 ## Done
+- Game speeds up the longer you go. (Finished 2026-12-22)
 
 - Add line clear animations and points pop ups. (Finished 2026-12-19)
 - Blocks got a subtle bevel, highlight and shadow (too subtle, see the rules above).
@@ -54,6 +54,7 @@ feels like Tetris anymore, but is still playable and still fun.
 ## Log
 
 <!-- The agent adds one line per run: YYYY-MM-DD – what changed -->
+2026-12-22 – The game now speeds up the longer you survive! Every 15 seconds, the level increases and the game gets faster, with a big "SPEED UP!" overlay. Try to keep up as it escalates!
 2026-12-19 – Line clear animations and big floating score pop-ups! When you clear lines, they flash and the points pop up dramatically. Try clearing multiple lines for a bigger effect.
 2026-12-18 – The game now shakes the screen when you clear lines! The more lines or higher your combo, the wilder the shake. Try getting a tetris or a big combo for maximum effect.
 2026-12-17 – Combo overlay now escalates: it grows, shakes, and changes color as your combo increases. It shrinks and fades as the timer runs out, and pops back if you keep the combo going. Much more dramatic!
