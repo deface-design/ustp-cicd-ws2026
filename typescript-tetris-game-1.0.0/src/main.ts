@@ -52,6 +52,11 @@ let canHold = true;
 let score = 0;
 let lines = 0;
 let level = 1;
+let gameStartTime = 0; // ms since epoch
+let speedupTimer = 0; // ms since last speedup
+const SPEEDUP_INTERVAL = 15000; // 15 seconds
+const SPEEDUP_AMOUNT = 1; // levels to increase every interval
+
 let best = readBest();
 let combo = 0;
 let maxCombo = 0;
@@ -178,7 +183,8 @@ function finishLineClearAnimation() {
   board = result.board;
   score += clearAnimScore;
   lines += result.cleared;
-  level = clearAnimLevel;
+  // Only update level if the new level is higher than the timed speedup
+  level = Math.max(clearAnimLevel, level);
   const prevCombo = combo;
   combo = clearAnimCombo;
   if (combo > maxCombo) maxCombo = combo;
@@ -205,6 +211,11 @@ function finishGame(): void {
   try { localStorage.setItem('vector-blocks-best', String(best)); } catch { /* Storage can be unavailable in private browsing. */ }
   showOverlay('RUN COMPLETE', 'That was a good one.', 'Every great run starts with another.', 'PLAY AGAIN', restart);
   updateStats();
+}
+
+function startGameTimers(): void {
+  gameStartTime = performance.now();
+  speedupTimer = gameStartTime;
 }
 
 function readBest(): number {
@@ -265,6 +276,7 @@ function restart(): void {
   overlay.hidden = true;
   holdStatus.textContent = 'SAVE FOR LATER';
   lastDrop = performance.now();
+  startGameTimers();
   updateStats();
 }
 
@@ -440,6 +452,14 @@ function drawPreview(ctx: CanvasRenderingContext2D, types: (PieceType | null)[],
 
 function render(time: number): void {
   if (!paused && !gameOver) {
+    // Timed speedup: every SPEEDUP_INTERVAL ms, increase level
+    if (time - speedupTimer >= SPEEDUP_INTERVAL) {
+      level += SPEEDUP_AMOUNT;
+      speedupTimer += SPEEDUP_INTERVAL;
+      // Show a quick overlay or flash to indicate speedup
+      showOverlay('SPEED UP!', `Level ${level}`, 'The game gets faster the longer you survive!', 'KEEP GOING', () => { overlay.hidden = true; });
+      updateStats();
+    }
     // If animating line clear, run animation instead of normal drop
     if (clearingLines.length > 0) {
       clearAnimFrame++;
@@ -525,6 +545,7 @@ document.querySelector('[data-action="hold"]')?.addEventListener('click', holdPi
 updateStats();
 fillUpcoming();
 lastDrop = performance.now();
+startGameTimers();
 animationFrame = requestAnimationFrame(render);
 
 window.addEventListener('pagehide', () => cancelAnimationFrame(animationFrame));
