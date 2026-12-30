@@ -1,6 +1,14 @@
 // Pure game rules for Vector Blocks.
 // Everything in here is free of DOM/canvas access so it can be unit-tested.
 
+/**
+ * Combo logic: tracks consecutive line clears.
+ * Returns new combo count (reset to 0 if no lines cleared).
+ */
+export function nextCombo(prevCombo: number, linesCleared: number): number {
+  return linesCleared > 0 ? prevCombo + 1 : 0;
+}
+
 export const COLUMNS = 10;
 export const ROWS = 20;
 
