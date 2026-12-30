@@ -58,6 +58,10 @@ let maxCombo = 0;
 let comboTimer = 0;
 let paused = false;
 let gameOver = false;
+
+let lastLevel = 1;
+let levelupTimer = 0; // frames remaining for levelup overlay
+
 let lastDrop = 0;
 let animationFrame = 0;
 
@@ -179,6 +183,14 @@ function finishLineClearAnimation() {
   score += clearAnimScore;
   lines += result.cleared;
   level = clearAnimLevel;
+
+  // LEVEL UP overlay logic
+  if (level > lastLevel) {
+    showLevelupOverlay(level);
+    levelupTimer = 90; // 1.5s at 60fps
+    lastLevel = level;
+  }
+
   const prevCombo = combo;
   combo = clearAnimCombo;
   if (combo > maxCombo) maxCombo = combo;
@@ -197,6 +209,7 @@ function finishLineClearAnimation() {
   clearingLines = [];
   clearAnimPopups = [];
 }
+
 
 
 function finishGame(): void {
@@ -227,6 +240,8 @@ function updateStats(): void {
     comboElement.textContent = combo > 1 ? `COMBO x${combo}` : '';
     comboElement.className = combo > 1 ? 'combo-active' : '';
   }
+  // Keep lastLevel in sync if stats are reset
+  lastLevel = level;
 }
 
 function showOverlay(kicker: string, title: string, copy: string, buttonText: string, action: () => void): void {
@@ -458,6 +473,13 @@ function render(time: number): void {
   drawBoard();
   drawPreview(holdContext, [held], 1);
   drawPreview(nextContext, upcoming.slice(0, 5), 5);
+  // LEVEL UP overlay
+  if (levelupTimer > 0) {
+    showLevelupOverlay(level);
+    levelupTimer--;
+  } else {
+    hideLevelupOverlay();
+  }
   // Combo overlay
   if (comboTimer > 0 && combo > 1) {
     showComboOverlay(combo);
@@ -468,6 +490,18 @@ function render(time: number): void {
   animationFrame = requestAnimationFrame(render);
 }
 
+function showLevelupOverlay(lvl: number) {
+  const overlay = document.getElementById('levelup-overlay');
+  if (!overlay) return;
+  overlay.textContent = `LEVEL UP!\n${String(lvl).padStart(2, '0')}`;
+  overlay.className = 'levelup-overlay levelup-show';
+}
+function hideLevelupOverlay() {
+  const overlay = document.getElementById('levelup-overlay');
+  if (!overlay) return;
+  overlay.textContent = '';
+  overlay.className = 'levelup-overlay';
+}
 
 function showComboOverlay(count: number) {
   let overlay = document.getElementById('combo-overlay');

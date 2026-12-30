@@ -54,6 +54,7 @@ feels like Tetris anymore, but is still playable and still fun.
 ## Log
 
 <!-- The agent adds one line per run: YYYY-MM-DD – what changed -->
+2026-12-30 – Dramatic "LEVEL UP!" overlay: every time you reach a new level, a huge animated "LEVEL UP!" pops up on the board for 1.5 seconds. Try clearing lines to see it!
 2026-12-19 – Line clear animations and big floating score pop-ups! When you clear lines, they flash and the points pop up dramatically. Try clearing multiple lines for a bigger effect.
 2026-12-18 – The game now shakes the screen when you clear lines! The more lines or higher your combo, the wilder the shake. Try getting a tetris or a big combo for maximum effect.
 2026-12-17 – Combo overlay now escalates: it grows, shakes, and changes color as your combo increases. It shrinks and fades as the timer runs out, and pops back if you keep the combo going. Much more dramatic!

@@ -209,6 +209,34 @@ kbd { min-width: 19px; height: 18px; display: inline-grid; place-items: center; 
   .page-footer { gap: 8px; min-height: 55px; }
   .page-footer > span:first-child { display: none; }
 }
+/* LEVEL UP overlay */
+.levelup-overlay {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%) scale(0.7);
+  font-family: var(--mono, monospace);
+  font-size: 54px;
+  font-weight: bold;
+  color: #ffe066;
+  text-shadow: 0 2px 24px #b48affcc, 0 0 8px #000;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 30;
+  transition: opacity 0.2s;
+}
+.levelup-show {
+  animation: levelup-pop 1.5s cubic-bezier(.23,1.2,.32,1) forwards;
+}
+@keyframes levelup-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7) rotate(-8deg); }
+  10% { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(2deg); }
+  25% { opacity: 1; transform: translate(-50%, -50%) scale(1.05) rotate(-2deg); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  90% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9) rotate(0deg); }
+}
+
 /* Floating score pop-up for line clears */
 .score-popup {
   position: absolute;
